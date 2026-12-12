@@ -1,0 +1,158 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+{{ task.title }} — TaskTracker
+{% endblock %}
+
+{% block content %}
+
+<div class="content-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>{{ task.title }}</h1>
+
+        <a href="{% url 'tasks:list' %}"
+           class="btn btn-outline-secondary">
+            Назад
+        </a>
+
+    </div>
+
+    <hr>
+
+    <h5>Описание задания</h5>
+
+    <p>{{ task.description|linebreaks }}</p>
+
+    <hr>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <p>
+                <strong>Автор:</strong>
+                {{ task.author.username }}
+            </p>
+
+            <p>
+                <strong>Статус:</strong>
+                {{ task.get_status_display }}
+            </p>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <p>
+                <strong>Приоритет:</strong>
+                {{ task.get_priority_display }}
+            </p>
+
+            <p>
+                <strong>Срок выполнения:</strong>
+                {{ task.due_date|date:"d.m.Y" }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p>
+        <strong>Создано:</strong>
+        {{ task.created_at|date:"d.m.Y H:i" }}
+    </p>
+
+    <p>
+        <strong>Последнее обновление:</strong>
+        {{ task.updated_at|date:"d.m.Y H:i" }}
+    </p>
+
+    {% if task.author == user or user.is_staff %}
+
+        <div class="d-flex gap-2 mt-4">
+
+            <a href="{% url 'tasks:update' task.pk %}"
+               class="btn btn-warning">
+                Редактировать
+            </a>
+
+            <a href="{% url 'tasks:delete' task.pk %}"
+               class="btn btn-danger">
+                Удалить
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Комментарии -->
+
+<div class="content-card mt-4">
+
+    <h3 class="mb-4">
+        Комментарии ({{ comments|length }})
+    </h3>
+
+    {% for comment in comments %}
+
+        <div class="comment-card mb-3">
+
+            <div class="d-flex justify-content-between flex-wrap">
+
+                <strong>
+                    {{ comment.author.username }}
+                </strong>
+
+                <small class="text-secondary">
+                    {{ comment.created_at|date:"d.m.Y H:i" }}
+                </small>
+
+            </div>
+
+            <p class="mb-0 mt-2">
+                {{ comment.content|linebreaksbr }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="text-secondary">
+            Пока нет комментариев. Будь первым!
+        </p>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Форма добавления комментария -->
+
+<div class="content-card mt-4">
+
+    <h4 class="mb-3">Добавить комментарий</h4>
+
+    <form method="post"
+          action="{% url 'tasks:comment' task.pk %}">
+
+        {% csrf_token %}
+
+        {{ comment_form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Отправить комментарий
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

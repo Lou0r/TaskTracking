@@ -1,0 +1,213 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+TaskTracker — Список заданий
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+    {% if user.is_staff %}
+        <h1>Все задания</h1>
+        <p class="text-secondary">
+        Задания всех пользователей TaskTracker
+        </p>
+    {% else %}
+        <h1>Мои задания</h1>
+        <p class="text-secondary">
+        Здесь отображаются только ваши задания
+        </p>
+    {% endif %}
+    </div>
+
+    <a href="{% url 'tasks:create' %}" class="btn btn-primary">
+        + Создать задание
+    </a>
+
+</div>
+
+
+<!-- Фильтрация -->
+
+<div class="content-card mb-4">
+
+    <h4 class="mb-3">Фильтрация заданий</h4>
+
+    <form method="get">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                {{ filter_form.status.label_tag }}
+                {{ filter_form.status }}
+
+            </div>
+
+            <div class="col-md-4">
+
+                {{ filter_form.priority.label_tag }}
+                {{ filter_form.priority }}
+
+            </div>
+
+            <div class="col-md-4">
+
+                {{ filter_form.due_date.label_tag }}
+                {{ filter_form.due_date }}
+
+            </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+
+            <button type="submit" class="btn btn-primary">
+                Применить фильтры
+            </button>
+
+            <a href="{% url 'tasks:list' %}"
+               class="btn btn-outline-secondary">
+                Сбросить
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- Список заданий -->
+
+{% if tasks %}
+
+    <div class="row g-4">
+
+        {% for task in tasks %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="content-card task-card h-100">
+
+                    <h5>{{ task.title }}</h5>
+
+                    <p class="text-secondary">
+                        {{ task.description|truncatewords:15 }}
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Автор:</strong>
+                        {{ task.author.username }}
+                    </p>
+
+                <p>
+                        <strong>Статус:</strong>
+
+                        {% if task.status == 'new' %}
+                    <span class="task-label label-new">
+                        {{ task.get_status_display }}
+                    </span>
+
+                {% elif task.status == 'in_progress' %}
+                    <span class="task-label label-progress">
+                        {{ task.get_status_display }}
+                    </span>
+
+                {% elif task.status == 'review' %}
+                    <span class="task-label label-review">
+                            {{ task.get_status_display }}
+                    </span>
+
+                {% elif task.status == 'completed' %}
+                    <span class="task-label label-completed">
+                            {{ task.get_status_display }}
+                    </span>
+                {% endif %}
+                </p>
+
+                    <p>
+                        <strong>Приоритет:</strong>
+
+                        {% if task.priority == 'low' %}
+                            <span class="task-label label-low">
+                                {{ task.get_priority_display }}
+                            </span>
+
+                        {% elif task.priority == 'medium' %}
+                            <span class="task-label label-medium">
+                                {{ task.get_priority_display }}
+                            </span>
+
+                        {% elif task.priority == 'high' %}
+                            <span class="task-label label-high">
+                                {{ task.get_priority_display }}
+                            </span>
+
+                        {% elif task.priority == 'critical' %}
+                            <span class="task-label label-critical">
+                                {{ task.get_priority_display }}
+                            </span>
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Срок:</strong>
+                        {{ task.due_date|date:"d.m.Y" }}
+                    </p>
+
+                    <a href="{% url 'tasks:detail' task.pk %}"
+                       class="btn btn-outline-primary w-100 mt-2">
+                        Подробнее
+                    </a>
+
+                    {% if task.author == user or user.is_staff %}
+
+                        <div class="d-flex gap-2 mt-2">
+
+                            <a href="{% url 'tasks:update' task.pk %}"
+                               class="btn btn-warning btn-sm flex-fill">
+                                Редактировать
+                            </a>
+
+                            <a href="{% url 'tasks:delete' task.pk %}"
+                               class="btn btn-danger btn-sm flex-fill">
+                                Удалить
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="content-card text-center">
+
+        <h4>Задания не найдены</h4>
+
+        <p class="text-secondary">
+            Попробуй изменить параметры фильтрации.
+        </p>
+
+        <a href="{% url 'tasks:list' %}" class="btn btn-outline-primary">
+            Сбросить фильтры
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

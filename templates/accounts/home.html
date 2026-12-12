@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+TaskTracker — Главная
+{% endblock %}
+
+{% block content %}
+
+<div class="content-card text-center">
+
+    <h1 class="mb-3">Добро пожаловать в TaskTracker!</h1>
+
+    <p class="lead text-secondary">
+        Система управления заданиями, которая поможет
+        организовать работу и контролировать выполнение задач.
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <div class="alert alert-success mt-4">
+            Вы вошли в систему как <strong>{{ user.username }}</strong>.
+        </div>
+
+        <p>
+            Теперь вы можете создавать и управлять своими заданиями.
+        </p>
+
+    {% else %}
+
+        <div class="mt-4">
+
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-2">
+                Создать аккаунт
+            </a>
+
+            <a href="{% url 'login' %}" class="btn btn-outline-dark btn-lg">
+                Войти
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

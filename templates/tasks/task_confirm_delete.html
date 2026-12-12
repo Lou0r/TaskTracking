@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Удаление задания — TaskTracker
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7">
+
+        <div class="content-card text-center">
+
+            <h2 class="text-danger mb-4">
+                Удаление задания
+            </h2>
+
+            <p>
+                Ты действительно хочешь удалить задание:
+            </p>
+
+            <h4 class="mb-4">
+                {{ task.title }}
+            </h4>
+
+            <p class="text-secondary">
+                Это действие нельзя отменить.
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Да, удалить
+                </button>
+
+                <a href="{% url 'tasks:detail' task.pk %}"
+                   class="btn btn-outline-secondary">
+                    Отмена
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

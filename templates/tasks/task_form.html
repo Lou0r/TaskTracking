@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+TaskTracker — Задание
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="content-card">
+
+            <h2 class="mb-4">
+
+                {% if object %}
+                    Редактирование задания
+                {% else %}
+                    Создание задания
+                {% endif %}
+
+            </h2>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        Сохранить
+                    </button>
+
+                    <a href="{% url 'tasks:list' %}"
+                       class="btn btn-outline-secondary">
+                        Отмена
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
