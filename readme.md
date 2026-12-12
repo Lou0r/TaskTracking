@@ -111,3 +111,10 @@ http://127.0.0.1:8000/admin/
 ## Автор
 
 Lou0r
+
+<img width="1916" height="937" alt="image" src="https://github.com/user-attachments/assets/b0ca79dc-f63a-421a-9e34-05064fafc253" />
+
+<img width="1911" height="880" alt="image" src="https://github.com/user-attachments/assets/b081bf94-ba81-4459-8b2f-b847ad345c25" />
+
+<img width="1898" height="935" alt="image" src="https://github.com/user-attachments/assets/68c59cbf-b899-47ae-bb53-8d839c530f4d" />
+
