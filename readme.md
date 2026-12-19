@@ -112,9 +112,12 @@ http://127.0.0.1:8000/admin/
 
 Lou0r
 
-<img width="1916" height="937" alt="image" src="https://github.com/user-attachments/assets/b0ca79dc-f63a-421a-9e34-05064fafc253" />
+<img width="1896" height="934" alt="image" src="https://github.com/user-attachments/assets/a709f0c9-3692-468b-a7cf-84d1f540ceeb" />
 
-<img width="1911" height="880" alt="image" src="https://github.com/user-attachments/assets/b081bf94-ba81-4459-8b2f-b847ad345c25" />
+<img width="1896" height="931" alt="image" src="https://github.com/user-attachments/assets/ea02590d-b97e-4aef-ad3a-544f43a643b6" />
 
-<img width="1898" height="935" alt="image" src="https://github.com/user-attachments/assets/68c59cbf-b899-47ae-bb53-8d839c530f4d" />
+<img width="1899" height="937" alt="image" src="https://github.com/user-attachments/assets/31311e50-34be-4e43-8512-9a484b54f3e2" />
+
+
+
 
